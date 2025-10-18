@@ -8,6 +8,18 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
 
+    // Configure iOS framework
+    listOf(
+        iosX64(),
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "composeApp"
+            isStatic = true
+        }
+    }
+
     sourceSets {
         val commonMain by getting {
             dependencies {
