@@ -1,5 +1,6 @@
 ﻿rootProject.name = "MovieSearchKMP"
 include(":composeApp")
+include(":androidApp")
 
 pluginManagement {
     repositories {

@@ -3,7 +3,7 @@
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -11,6 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import com.skyted.moviesearch.domain.model.Movie
 
 /**
@@ -114,7 +119,10 @@ private fun MovieList(
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(movies, key = { it.imdbId }) { movie ->
+        // Solution simple : utiliser uniquement l'index comme clé
+        itemsIndexed(
+            items = movies
+        ) { index, movie ->
             MovieItem(
                 movie = movie,
                 onClick = { onMovieClick(movie.imdbId) }
@@ -140,14 +148,24 @@ private fun MovieItem(
                 .padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Placeholder for poster image
-            Surface(
-                modifier = Modifier.size(80.dp, 120.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant
-            ) {
-                Box(contentAlignment = Alignment.Center) {
+            // Movie poster image - Solution simplifiée avec AsyncImage direct
+            if (movie.posterUrl != null && movie.posterUrl != "N/A") {
+                AsyncImage(
+                    model = movie.posterUrl,
+                    contentDescription = movie.title,
+                    modifier = Modifier.size(80.dp, 120.dp),
+                    contentScale = ContentScale.Crop
+                )
+            } else {
+                // Placeholder si pas d'image
+                Box(
+                    modifier = Modifier
+                        .size(80.dp, 120.dp)
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
-                        text = if (movie.posterUrl != null) "IMG" else "N/A",
+                        text = "N/A",
                         style = MaterialTheme.typography.bodySmall
                     )
                 }

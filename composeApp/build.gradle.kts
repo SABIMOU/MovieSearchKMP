@@ -1,24 +1,21 @@
 ﻿plugins {
     kotlin("multiplatform")
     id("org.jetbrains.compose")
+    id("com.android.library")
 }
 
 kotlin {
+    androidTarget {
+        compilations.all {
+            kotlinOptions {
+                jvmTarget = "17"
+            }
+        }
+    }
+    
     iosX64()
     iosArm64()
     iosSimulatorArm64()
-
-    // Configure iOS framework
-    listOf(
-        iosX64(),
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach { iosTarget ->
-        iosTarget.binaries.framework {
-            baseName = "composeApp"
-            isStatic = true
-        }
-    }
 
     sourceSets {
         val commonMain by getting {
@@ -37,6 +34,13 @@ kotlin {
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
             }
         }
+        
+        val androidMain by getting {
+            dependencies {
+                implementation("androidx.activity:activity-compose:1.8.0")
+                implementation("io.coil-kt:coil-compose:2.5.0")
+            }
+        }
 
         val iosX64Main by getting
         val iosArm64Main by getting
@@ -47,5 +51,19 @@ kotlin {
             iosArm64Main.dependsOn(this)
             iosSimulatorArm64Main.dependsOn(this)
         }
+    }
+}
+
+android {
+    namespace = "com.skyted.moviesearch"
+    compileSdk = 34
+    
+    defaultConfig {
+        minSdk = 24
+    }
+    
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }

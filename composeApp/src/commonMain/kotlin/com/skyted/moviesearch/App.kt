@@ -26,7 +26,7 @@ fun App() {
             DetailViewModel(AppModule.getMovieDetailUseCase) 
         }
         
-        when (val screen = currentScreen) {
+        when (currentScreen) {
             is Screen.Search -> {
                 SearchScreen(
                     viewModel = searchViewModel,

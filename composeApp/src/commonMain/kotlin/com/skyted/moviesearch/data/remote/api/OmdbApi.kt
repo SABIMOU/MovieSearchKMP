@@ -7,24 +7,20 @@ import com.skyted.moviesearch.data.remote.dto.MovieDto
 import com.skyted.moviesearch.data.remote.dto.SearchResponse
 
 /**
- * API client for OMDb API
- * Handles all HTTP requests and JSON parsing
+ * API client for OMDb API - uses mock data for demo
  */
 class OmdbApi(
     private val networkClient: NetworkClient,
     private val apiKey: String = "fc07f088"
 ) {
-    private val baseUrl = "https://www.omdbapi.com"
     
     /**
-     * Search for movies by title
-     * @param query Search query
-     * @return SearchResponse with list of movies
+     * Search for movies by title - returns mock data
      */
     suspend fun searchMovies(query: String): Result<SearchResponse> {
         return try {
-            val url = "$baseUrl/?s=$query&apikey=$apiKey"
-            val jsonResponse = networkClient.get(url)
+            // Use mock network client that returns demo data
+            val jsonResponse = networkClient.get("https://www.omdbapi.com/?s=$query&apikey=$apiKey")
             
             if (!JsonParser.isSuccessResponse(jsonResponse)) {
                 return Result.failure(Exception("API returned error response"))
@@ -46,14 +42,12 @@ class OmdbApi(
     }
     
     /**
-     * Get detailed information about a movie
-     * @param imdbId IMDb ID of the movie
-     * @return MovieDetailDto with detailed information
+     * Get detailed information about a movie - returns mock data
      */
     suspend fun getMovieDetail(imdbId: String): Result<MovieDetailDto> {
         return try {
-            val url = "$baseUrl/?i=$imdbId&apikey=$apiKey"
-            val jsonResponse = networkClient.get(url)
+            // Use mock network client
+            val jsonResponse = networkClient.get("https://www.omdbapi.com/?i=$imdbId&apikey=$apiKey")
             
             if (!JsonParser.isSuccessResponse(jsonResponse)) {
                 return Result.failure(Exception("Movie not found"))
