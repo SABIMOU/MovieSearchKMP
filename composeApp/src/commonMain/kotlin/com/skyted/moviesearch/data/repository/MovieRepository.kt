@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.data.repository
+package com.skyted.moviesearch.data.repository
 
 import com.skyted.moviesearch.domain.model.Movie
 import com.skyted.moviesearch.domain.model.MovieDetail

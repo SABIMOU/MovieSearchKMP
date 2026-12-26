@@ -1,4 +1,4 @@
-﻿rootProject.name = "MovieSearchKMP"
+rootProject.name = "MovieSearchKMP"
 include(":composeApp")
 include(":androidApp")
 

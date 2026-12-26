@@ -1,6 +1,8 @@
-﻿.gradle
+.gradle
 build/
 .idea/
 *.iml
 .DS_Store
 local.properties
+iosApp/*.xcodeproj
+iosApp/Info.plist

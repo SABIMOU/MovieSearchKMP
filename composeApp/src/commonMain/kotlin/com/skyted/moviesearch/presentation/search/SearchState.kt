@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.presentation.search
+package com.skyted.moviesearch.presentation.search
 
 import com.skyted.moviesearch.domain.model.Movie
 

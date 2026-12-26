@@ -1,4 +1,4 @@
-﻿plugins {
+plugins {
     kotlin("multiplatform")
     id("org.jetbrains.compose")
     id("com.android.library")
@@ -13,9 +13,12 @@ kotlin {
         }
     }
     
-    iosX64()
-    iosArm64()
-    iosSimulatorArm64()
+    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "composeApp"
+            isStatic = true
+        }
+    }
 
     sourceSets {
         val commonMain by getting {

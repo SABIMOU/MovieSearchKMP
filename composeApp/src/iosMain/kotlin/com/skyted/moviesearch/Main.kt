@@ -1,8 +1,6 @@
-﻿package com.skyted.moviesearch
+package com.skyted.moviesearch
 
 import androidx.compose.ui.window.ComposeUIViewController
 
-/**
- * iOS entry point
- */
-fun MainViewController() = ComposeUIViewController { App() }
+/** Point d'entrée iOS, appelé depuis ContentView.swift. */
+fun MainViewController(omdbApiKey: String) = ComposeUIViewController { App(omdbApiKey) }

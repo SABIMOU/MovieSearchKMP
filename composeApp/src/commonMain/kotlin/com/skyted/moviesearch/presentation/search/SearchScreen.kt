@@ -1,9 +1,9 @@
-﻿package com.skyted.moviesearch.presentation.search
+package com.skyted.moviesearch.presentation.search
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -11,11 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
-import androidx.compose.ui.layout.ContentScale
-import coil.compose.AsyncImage
+import com.skyted.moviesearch.RemoteImage
 import com.skyted.moviesearch.domain.model.Movie
 
 /**
@@ -119,10 +116,8 @@ private fun MovieList(
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Solution simple : utiliser uniquement l'index comme clé
-        itemsIndexed(
-            items = movies
-        ) { index, movie ->
+        // OMDb peut renvoyer deux fois le même film : pas de clé sur l'identifiant.
+        items(movies) { movie ->
             MovieItem(
                 movie = movie,
                 onClick = { onMovieClick(movie.imdbId) }
@@ -148,13 +143,12 @@ private fun MovieItem(
                 .padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Movie poster image - Solution simplifiée avec AsyncImage direct
-            if (movie.posterUrl != null && movie.posterUrl != "N/A") {
-                AsyncImage(
-                    model = movie.posterUrl,
+            // Affiche du film
+            if (movie.posterUrl != null) {
+                RemoteImage(
+                    url = movie.posterUrl,
                     contentDescription = movie.title,
-                    modifier = Modifier.size(80.dp, 120.dp),
-                    contentScale = ContentScale.Crop
+                    modifier = Modifier.size(80.dp, 120.dp)
                 )
             } else {
                 // Placeholder si pas d'image

@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.domain.model
+package com.skyted.moviesearch.domain.model
 
 /**
  * Domain model representing a movie in search results

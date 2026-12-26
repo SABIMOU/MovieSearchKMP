@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.presentation.search
+package com.skyted.moviesearch.presentation.search
 
 import com.skyted.moviesearch.domain.usecase.SearchMoviesUseCase
 import kotlinx.coroutines.CoroutineScope
@@ -19,6 +19,8 @@ class SearchViewModel(
 ) {
     private val viewModelScope = CoroutineScope(Dispatchers.Main + Job())
     
+    private var searchJob: Job? = null
+
     private val _state = MutableStateFlow(SearchState())
     val state: StateFlow<SearchState> = _state.asStateFlow()
     
@@ -40,7 +42,9 @@ class SearchViewModel(
             return
         }
         
-        viewModelScope.launch {
+        // Une nouvelle recherche annule la précédente, sinon une réponse lente pourrait l'écraser.
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null, hasSearched = true) }
             
             searchMoviesUseCase(query)
@@ -48,8 +52,7 @@ class SearchViewModel(
                     _state.update { 
                         it.copy(
                             movies = movies,
-                            isLoading = false,
-                            error = if (movies.isEmpty()) "No movies found" else null
+                            isLoading = false
                         )
                     }
                 }

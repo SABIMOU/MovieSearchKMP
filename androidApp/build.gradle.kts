@@ -1,10 +1,19 @@
-﻿plugins {
+import java.util.Properties
+
+plugins {
     id("com.android.application")
     kotlin("android")
 }
 
+// Clé OMDb : local.properties (omdb.api.key=...) ou variable d'environnement OMDB_API_KEY.
+val localProperties = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
+}
+val omdbApiKey: String =
+    localProperties.getProperty("omdb.api.key") ?: System.getenv("OMDB_API_KEY") ?: ""
+
 android {
-    namespace = "com.skyted.moviesearch"
+    namespace = "com.skyted.moviesearch.app"
     compileSdk = 34
     
     defaultConfig {
@@ -13,10 +22,12 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "OMDB_API_KEY", "\"$omdbApiKey\"")
     }
     
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     
     composeOptions {
@@ -39,6 +50,5 @@ dependencies {
     implementation("androidx.compose.ui:ui:1.5.4")
     implementation("androidx.compose.material3:material3:1.1.2")
     implementation("androidx.compose.ui:ui-tooling-preview:1.5.4")
-    implementation("io.coil-kt:coil-compose:2.5.0")
     debugImplementation("androidx.compose.ui:ui-tooling:1.5.4")
 }

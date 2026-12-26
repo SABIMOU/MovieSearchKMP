@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.domain.usecase
+package com.skyted.moviesearch.domain.usecase
 
 import com.skyted.moviesearch.data.repository.MovieRepository
 import com.skyted.moviesearch.domain.model.MovieDetail

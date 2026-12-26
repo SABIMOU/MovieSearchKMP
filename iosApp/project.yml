@@ -1,0 +1,33 @@
+# Projet Xcode décrit pour XcodeGen : `brew install xcodegen`, puis `xcodegen generate`.
+name: iosApp
+options:
+  bundleIdPrefix: com.skyted
+  deploymentTarget:
+    iOS: "14.0"
+targets:
+  iosApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        excludes: ["project.yml", "Info.plist", "*.xcodeproj"]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Movie Search
+        UILaunchScreen: {}
+        OMDB_API_KEY: $(OMDB_API_KEY)
+        CADisableMinimumFrameDurationOnPhone: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.skyted.moviesearch
+        OMDB_API_KEY: ""
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS: ["$(inherited)", "-framework", "composeApp"]
+    preBuildScripts:
+      - name: Compiler le module Kotlin
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :composeApp:embedAndSignAppleFrameworkForXcode

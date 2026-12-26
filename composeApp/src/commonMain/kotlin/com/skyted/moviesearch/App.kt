@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch
+package com.skyted.moviesearch
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
@@ -13,17 +13,18 @@ import com.skyted.moviesearch.presentation.search.SearchViewModel
  * Handles navigation and screen management
  */
 @Composable
-fun App() {
+fun App(omdbApiKey: String) {
     MaterialTheme {
+        val appModule = remember(omdbApiKey) { AppModule(omdbApiKey) }
         var currentScreen by remember { mutableStateOf<Screen>(Screen.Search) }
         var selectedMovieId by remember { mutableStateOf<String?>(null) }
         
         // ViewModels
         val searchViewModel = remember { 
-            SearchViewModel(AppModule.searchMoviesUseCase) 
+            SearchViewModel(appModule.searchMoviesUseCase) 
         }
         val detailViewModel = remember { 
-            DetailViewModel(AppModule.getMovieDetailUseCase) 
+            DetailViewModel(appModule.getMovieDetailUseCase) 
         }
         
         when (currentScreen) {
@@ -37,6 +38,7 @@ fun App() {
                 )
             }
             is Screen.Detail -> {
+                SystemBackHandler { currentScreen = Screen.Search }
                 selectedMovieId?.let { imdbId ->
                     DetailScreen(
                         viewModel = detailViewModel,

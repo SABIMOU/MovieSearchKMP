@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.data.remote
+package com.skyted.moviesearch.data.remote
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

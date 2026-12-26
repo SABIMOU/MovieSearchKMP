@@ -1,4 +1,4 @@
-﻿# Compose optimizations
+# Compose optimizations
 -keep class androidx.compose.runtime.** { *; }
 -keep class androidx.compose.ui.** { *; }
 -keep class androidx.compose.foundation.** { *; }

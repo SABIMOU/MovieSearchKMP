@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.presentation.detail
+package com.skyted.moviesearch.presentation.detail
 
 import com.skyted.moviesearch.domain.usecase.GetMovieDetailUseCase
 import kotlinx.coroutines.CoroutineScope
@@ -19,6 +19,8 @@ class DetailViewModel(
 ) {
     private val viewModelScope = CoroutineScope(Dispatchers.Main + Job())
     
+    private var loadJob: Job? = null
+
     private val _state = MutableStateFlow(DetailState())
     val state: StateFlow<DetailState> = _state.asStateFlow()
     
@@ -26,8 +28,9 @@ class DetailViewModel(
      * Load movie details
      */
     fun loadMovieDetail(imdbId: String) {
-        viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, error = null) }
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
+            _state.value = DetailState(isLoading = true)
             
             getMovieDetailUseCase(imdbId)
                 .onSuccess { detail ->

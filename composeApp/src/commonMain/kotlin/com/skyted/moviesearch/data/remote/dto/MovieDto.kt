@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.data.remote.dto
+package com.skyted.moviesearch.data.remote.dto
 
 /**
  * DTO representing a movie item from the API search response

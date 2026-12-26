@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.presentation.detail
+package com.skyted.moviesearch.presentation.detail
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -12,11 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
-import androidx.compose.ui.layout.ContentScale
-import coil.compose.AsyncImage
+import com.skyted.moviesearch.RemoteImage
 import com.skyted.moviesearch.domain.model.MovieDetail
 
 /**
@@ -84,16 +81,15 @@ private fun MovieDetailContent(movieDetail: MovieDetail) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Poster image - Solution simplifiée avec AsyncImage direct
-        if (movieDetail.posterUrl != null && movieDetail.posterUrl != "N/A") {
-            AsyncImage(
-                model = movieDetail.posterUrl,
-                contentDescription = movieDetail.title,
-                modifier = Modifier
+        // Affiche du film
+        if (movieDetail.posterUrl != null) {
+            RemoteImage(
+                    url = movieDetail.posterUrl,
+                    contentDescription = movieDetail.title,
+                    modifier = Modifier
                     .fillMaxWidth()
-                    .height(400.dp),
-                contentScale = ContentScale.Crop
-            )
+                    .height(400.dp)
+                )
         } else {
             // Placeholder si pas d'image
             Box(

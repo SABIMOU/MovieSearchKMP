@@ -1,4 +1,4 @@
-﻿package com.skyted.moviesearch.data.repository
+package com.skyted.moviesearch.data.repository
 
 import com.skyted.moviesearch.data.remote.api.OmdbApi
 import com.skyted.moviesearch.data.remote.dto.MovieDetailDto
@@ -18,13 +18,7 @@ class MovieRepositoryImpl(
         return try {
             val result = api.searchMovies(query)
             result.map { response ->
-                response.Search?.map { it.toDomainModel() }?.also { movies ->
-    val duplicates = movies.groupBy { it.imdbId }
-        .filter { it.value.size > 1 }
-    if (duplicates.isNotEmpty()) {
-        println("WARNING: Found duplicate movies: ${duplicates.keys}")
-    }
-} ?: emptyList()
+                response.Search.orEmpty().map { it.toDomainModel() }
             }
         } catch (e: Exception) {
             Result.failure(e)

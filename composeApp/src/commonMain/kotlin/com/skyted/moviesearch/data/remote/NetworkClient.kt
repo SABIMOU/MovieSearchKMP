@@ -1,26 +1,14 @@
-﻿package com.skyted.moviesearch.data.remote
+package com.skyted.moviesearch.data.remote
 
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
-import kotlin.coroutines.suspendCoroutine
-
-/**
- * Manual HTTP client for making network requests
- * Platform-specific implementations will be provided via expect/actual
- */
-class NetworkClient {
-    
-    /**
-     * Performs a GET request to the specified URL
-     * @param url The complete URL to fetch
-     * @return The response body as a String
-     */
-    suspend fun get(url: String): String {
-        return performHttpGet(url)
-    }
+/** Client HTTP minimal. Une interface, pour pouvoir le remplacer dans les tests. */
+fun interface NetworkClient {
+    /** Effectue une requête GET et renvoie le corps de la réponse. */
+    suspend fun get(url: String): String
 }
 
-/**
- * Platform-specific HTTP GET implementation
- */
+/** Implémentation propre à chaque plateforme (HttpURLConnection ou NSURLSession). */
+class PlatformNetworkClient : NetworkClient {
+    override suspend fun get(url: String): String = performHttpGet(url)
+}
+
 internal expect suspend fun performHttpGet(url: String): String
